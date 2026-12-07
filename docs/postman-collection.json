@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "Optik Platform API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /api/sync/pulse",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/sync/pulse",
+        "description": "Compact <100B Smart Delta-Sync fingerprint pulse"
+      }
+    },
+    {
+      "name": "POST /api/v1/optical/validate-configuration",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/optical/validate-configuration",
+        "description": "Validate frame, lens package, coatings, and Rx compatibility"
+      }
+    },
+    {
+      "name": "POST /api/v1/prescriptions",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/prescriptions",
+        "description": "Create customer prescription"
+      }
+    },
+    {
+      "name": "POST /api/v1/checkout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/checkout",
+        "description": "Atomic checkout with Idempotency-Key and FOR UPDATE stock lock"
+      }
+    },
+    {
+      "name": "POST /api/v1/orders/{id}/verify",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/orders/{id}/verify",
+        "description": "Verify customer email or phone to unlock BOLA-safe tracker cookie"
+      }
+    },
+    {
+      "name": "POST /api/v1/orders/{id}/payment-proof",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/orders/{id}/payment-proof",
+        "description": "Attach manual bank transfer payment proof (multipart or JSON key)"
+      }
+    },
+    {
+      "name": "POST /api/v1/admin/auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/v1/admin/auth/login",
+        "description": "Staff username or email sign-in"
+      }
+    },
+    {
+      "name": "PATCH /api/v1/admin/order-items/{id}/rx-verify",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/admin/order-items/{id}/rx-verify",
+        "description": "Optometrist prescription verification decision"
+      }
+    },
+    {
+      "name": "PATCH /api/v1/admin/lab-jobs/{id}/transition",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/v1/admin/lab-jobs/{id}/transition",
+        "description": "Advance optical lab job stage (edging -> QC -> pickup/shipped -> completed)"
+      }
+    }
+  ]
+}

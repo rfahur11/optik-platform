@@ -1,0 +1,612 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Optik Platform API",
+    "version": "0.2.0",
+    "description": "Offline-generated OpenAPI 3.1 contract from Zod v4 DTO schemas (no public /api-docs surface)."
+  },
+  "paths": {
+    "/api/sync/pulse": {
+      "get": {
+        "summary": "Compact <100B Smart Delta-Sync fingerprint pulse",
+        "responses": {
+          "200": {
+            "description": "Sync pulse vector"
+          }
+        }
+      }
+    },
+    "/api/v1/optical/validate-configuration": {
+      "post": {
+        "summary": "Validate frame, lens package, coatings, and Rx compatibility",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "productId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "variantId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "lensPackageId": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "coatingIds": {
+                    "default": [],
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    }
+                  },
+                  "rx": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 120
+                      },
+                      "rxCategory": {
+                        "default": "eyeglasses",
+                        "type": "string",
+                        "enum": [
+                          "eyeglasses",
+                          "contact_lens"
+                        ]
+                      },
+                      "pdType": {
+                        "default": "single",
+                        "type": "string",
+                        "enum": [
+                          "single",
+                          "dual"
+                        ]
+                      },
+                      "singlePd": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 48,
+                        "maximum": 80
+                      },
+                      "odPd": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 24,
+                        "maximum": 40
+                      },
+                      "osPd": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 24,
+                        "maximum": 40
+                      },
+                      "od": {
+                        "type": "object",
+                        "properties": {
+                          "sph": {
+                            "nullable": true,
+                            "type": "number",
+                            "minimum": -20,
+                            "maximum": 20
+                          },
+                          "cyl": {
+                            "nullable": true,
+                            "type": "number",
+                            "minimum": -8,
+                            "maximum": 8
+                          },
+                          "axis": {
+                            "nullable": true,
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 180
+                          },
+                          "add": {
+                            "nullable": true,
+                            "type": "number",
+                            "minimum": 0.75,
+                            "maximum": 3.5
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "os": {
+                        "type": "object",
+                        "properties": {
+                          "sph": {
+                            "nullable": true,
+                            "type": "number",
+                            "minimum": -20,
+                            "maximum": 20
+                          },
+                          "cyl": {
+                            "nullable": true,
+                            "type": "number",
+                            "minimum": -8,
+                            "maximum": 8
+                          },
+                          "axis": {
+                            "nullable": true,
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 180
+                          },
+                          "add": {
+                            "nullable": true,
+                            "type": "number",
+                            "minimum": 0.75,
+                            "maximum": 3.5
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "documentKey": {
+                        "nullable": true,
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "issuedAt": {
+                        "nullable": true,
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      "expiresAt": {
+                        "nullable": true,
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "rxCategory",
+                      "pdType",
+                      "od",
+                      "os"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "productId",
+                  "variantId",
+                  "coatingIds"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Valid configuration & price breakdown"
+          }
+        }
+      }
+    },
+    "/api/v1/prescriptions": {
+      "post": {
+        "summary": "Create customer prescription",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "rxCategory": {
+                    "default": "eyeglasses",
+                    "type": "string",
+                    "enum": [
+                      "eyeglasses",
+                      "contact_lens"
+                    ]
+                  },
+                  "pdType": {
+                    "default": "single",
+                    "type": "string",
+                    "enum": [
+                      "single",
+                      "dual"
+                    ]
+                  },
+                  "singlePd": {
+                    "nullable": true,
+                    "type": "number",
+                    "minimum": 48,
+                    "maximum": 80
+                  },
+                  "odPd": {
+                    "nullable": true,
+                    "type": "number",
+                    "minimum": 24,
+                    "maximum": 40
+                  },
+                  "osPd": {
+                    "nullable": true,
+                    "type": "number",
+                    "minimum": 24,
+                    "maximum": 40
+                  },
+                  "od": {
+                    "type": "object",
+                    "properties": {
+                      "sph": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": -20,
+                        "maximum": 20
+                      },
+                      "cyl": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": -8,
+                        "maximum": 8
+                      },
+                      "axis": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 180
+                      },
+                      "add": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0.75,
+                        "maximum": 3.5
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "os": {
+                    "type": "object",
+                    "properties": {
+                      "sph": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": -20,
+                        "maximum": 20
+                      },
+                      "cyl": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": -8,
+                        "maximum": 8
+                      },
+                      "axis": {
+                        "nullable": true,
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 180
+                      },
+                      "add": {
+                        "nullable": true,
+                        "type": "number",
+                        "minimum": 0.75,
+                        "maximum": 3.5
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "documentKey": {
+                    "nullable": true,
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "issuedAt": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "expiresAt": {
+                    "nullable": true,
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  }
+                },
+                "required": [
+                  "label",
+                  "rxCategory",
+                  "pdType",
+                  "od",
+                  "os"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Prescription created"
+          }
+        }
+      }
+    },
+    "/api/v1/checkout": {
+      "post": {
+        "summary": "Atomic checkout with Idempotency-Key and FOR UPDATE stock lock",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fulfillmentBranchId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "fulfillmentMethod": {
+                    "type": "string",
+                    "enum": [
+                      "delivery",
+                      "branch_pickup"
+                    ]
+                  },
+                  "paymentMethod": {
+                    "default": "manual_transfer",
+                    "type": "string",
+                    "enum": [
+                      "manual_transfer",
+                      "pay_at_branch"
+                    ]
+                  },
+                  "shippingAddress": {
+                    "nullable": true,
+                    "type": "object",
+                    "properties": {
+                      "recipientName": {
+                        "type": "string",
+                        "minLength": 2
+                      },
+                      "phone": {
+                        "type": "string",
+                        "minLength": 8
+                      },
+                      "street": {
+                        "type": "string",
+                        "minLength": 5
+                      },
+                      "city": {
+                        "type": "string",
+                        "minLength": 2
+                      },
+                      "postalCode": {
+                        "type": "string",
+                        "minLength": 4
+                      }
+                    },
+                    "required": [
+                      "recipientName",
+                      "phone",
+                      "street",
+                      "city",
+                      "postalCode"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "fulfillmentBranchId",
+                  "fulfillmentMethod",
+                  "paymentMethod"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order created"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/verify": {
+      "post": {
+        "summary": "Verify customer email or phone to unlock BOLA-safe tracker cookie",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "emailOrPhone": {
+                    "type": "string",
+                    "minLength": 4,
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "emailOrPhone"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Tracker cookie issued"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/payment-proof": {
+      "post": {
+        "summary": "Attach manual bank transfer payment proof (multipart or JSON key)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "proofFileKey": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "proofFileKey"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Payment proof recorded"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/auth/login": {
+      "post": {
+        "summary": "Staff username or email sign-in",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "identifier": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 6
+                  }
+                },
+                "required": [
+                  "identifier",
+                  "password"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Authenticated staff session"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/order-items/{id}/rx-verify": {
+      "patch": {
+        "summary": "Optometrist prescription verification decision",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "needs_clarification",
+                      "rejected"
+                    ]
+                  },
+                  "notes": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "required": [
+                  "decision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Verification status updated"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/lab-jobs/{id}/transition": {
+      "patch": {
+        "summary": "Advance optical lab job stage (edging -> QC -> pickup/shipped -> completed)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "targetStage": {
+                    "type": "string",
+                    "enum": [
+                      "queued",
+                      "lab_edging",
+                      "qc_passed",
+                      "ready_for_pickup_or_shipped",
+                      "completed",
+                      "on_hold"
+                    ]
+                  },
+                  "lensBatchLot": {
+                    "type": "string"
+                  },
+                  "trackingNumber": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "targetStage"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Lab stage transitioned"
+          }
+        }
+      }
+    }
+  }
+}
