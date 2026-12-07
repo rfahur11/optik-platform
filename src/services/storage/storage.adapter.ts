@@ -26,7 +26,7 @@ export class LocalFsStorageAdapter implements StorageAdapter {
   private readonly baseDir: string;
 
   constructor(baseDir = process.env.LOCAL_STORAGE_DIR ?? "./storage/uploads") {
-    this.baseDir = path.resolve(process.cwd(), baseDir);
+    this.baseDir = path.resolve(/*turbopackIgnore: true*/ process.cwd(), baseDir);
   }
 
   private resolveSafePath(key: string): string {
